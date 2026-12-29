@@ -1,0 +1,35 @@
+name: PORTIFY CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install root, backend & frontend dependencies
+        run: npm run install:all
+
+      - name: Validate Prisma schema
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/portify?schema=public"
+        run: npm run prisma:validate && npm run prisma:generate
+
+      - name: Check backend syntax
+        run: npm run check:backend
+
+      - name: Build frontend production bundle
+        run: npm run build

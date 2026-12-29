@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #080b14;
+    --bg-secondary: #101525;
+    --glass-bg: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --primary-violet: #8b5cf6;
+    --secondary-cyan: #06b6d4;
+    --accent-lavender: #c084fc;
+    --ink-white: #f8fafc;
+    --ink-muted: #94a3b8;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body {
+    background-color: #080b14;
+    color: #f8fafc;
+    overflow-x: hidden;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Elegant scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080b14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.45);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.045] backdrop-blur-xl border border-white/[0.09] shadow-glass;
+  }
+
+  .glass-panel-strong {
+    @apply bg-[#0F1424]/80 backdrop-blur-2xl border border-white/[0.11] shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply bg-white/[0.065] border-white/[0.16] shadow-glass-hover;
+  }
+
+  .glass-input {
+    @apply w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-violet-400/70 focus:bg-white/[0.065] focus:ring-2 focus:ring-violet-500/20;
+  }
+
+  .glass-select {
+    @apply glass-input appearance-none cursor-pointer;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#C084FC] via-[#8B5CF6] to-[#06B6D4] bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-primary transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.06] border border-white/[0.12] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] backdrop-blur-xl transition-all duration-200 hover:bg-white/[0.11] hover:border-white/[0.22] active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-xs font-medium text-violet-200 backdrop-blur-md;
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
+  }
+}
+
+/* Noise texture overlay (very subtle editorial polish) */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Print styles for clean browser PDF fallback */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .resume-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
